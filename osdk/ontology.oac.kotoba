@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-game-play-uploader
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gameplayrecordingcampaign.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-game-play-uploader")
+  (:iri-base "https://itonami.cloud/ns/gameplay-recording-campaign#")
+
+  (class :gameplay-recording-campaign/Campaign
+    (:extends [:kotoba/Resource])
+    (:implements [:gameplay-recording-campaign/DomainGovernedArtifact])
+    (:primary-key :gameplay-recording-campaign/entityId)
+    (:required [:gameplay-recording-campaign/entityId :gameplay-recording-campaign/campaignName :gameplay-recording-campaign/hourlyRateYen :gameplay-recording-campaign/rewardCurrency :gameplay-recording-campaign/isActive :gameplay-recording-campaign/launchedAt])
+    (:invariant "A campaign must have at least one active participant and at least one game title before it can accept recordings.")
+    (:meaning "Establishes the rules under which a recruitment campaign operates, including reward rates and eligibility criteria."))
+
+  (class :gameplay-recording-campaign/Participant
+    (:extends [:kotoba/Resource])
+    (:implements [:gameplay-recording-campaign/DomainGovernedArtifact])
+    (:primary-key :gameplay-recording-campaign/entityId)
+    (:required [:gameplay-recording-campaign/entityId :gameplay-recording-campaign/displayName :gameplay-recording-campaign/ageCategory :gameplay-recording-campaign/enrolledAt :gameplay-recording-campaign/totalHoursRecorded :gameplay-recording-campaign/isVerified])
+    (:invariant "A participant must be verified before their recordings can be approved for reward calculation.")
+    (:meaning "Determines whether an individual is authorized to participate in the campaign based on age category and verification status."))
+
+  (class :gameplay-recording-campaign/GameTitle
+    (:extends [:kotoba/Resource])
+    (:implements [:gameplay-recording-campaign/DomainGovernedArtifact])
+    (:primary-key :gameplay-recording-campaign/entityId)
+    (:required [:gameplay-recording-campaign/entityId :gameplay-recording-campaign/gameName :gameplay-recording-campaign/platform :gameplay-recording-campaign/genre :gameplay-recording-campaign/isOwnedByParticipant])
+    (:invariant "A recording must be associated with a game title owned by the submitting participant before approval.")
+    (:meaning "Enforces quality standards on submitted gameplay recordings before they contribute to reward accrual."))
+
+  (class :gameplay-recording-campaign/GameplayRecording
+    (:extends [:kotoba/Resource])
+    (:implements [:gameplay-recording-campaign/DomainGovernedArtifact])
+    (:primary-key :gameplay-recording-campaign/entityId)
+    (:required [:gameplay-recording-campaign/entityId :gameplay-recording-campaign/uploadTimestamp :gameplay-recording-campaign/durationMinutes :gameplay-recording-campaign/fileSizeBytes :gameplay-recording-campaign/isApproved :gameplay-recording-campaign/storageUri])
+    (:invariant "Reward entries are only created for participants with at least one approved recording.")
+    (:meaning "Calculates and tracks compensation owed to participants based on approved recording hours at the campaign rate."))
+
+  (class :gameplay-recording-campaign/RewardLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gameplay-recording-campaign/DomainGovernedArtifact])
+    (:primary-key :gameplay-recording-campaign/entityId)
+    (:required [:gameplay-recording-campaign/entityId :gameplay-recording-campaign/amountYen :gameplay-recording-campaign/issuedAt :gameplay-recording-campaign/isPaidOut :gameplay-recording-campaign/giftCardCode])
+    (:invariant "A landing page cannot be deployed for a campaign that is not active.")
+    (:meaning "Ensures that landing pages served by the Cloudflare Worker remain consistent with the campaign configuration."))
+
+  (class :gameplay-recording-campaign/LandingPage
+    (:extends [:kotoba/Resource])
+    (:implements [:gameplay-recording-campaign/DomainGovernedArtifact])
+    (:primary-key :gameplay-recording-campaign/entityId)
+    (:required [:gameplay-recording-campaign/entityId :gameplay-recording-campaign/pageSlug :gameplay-recording-campaign/isPrintable :gameplay-recording-campaign/targetAudience :gameplay-recording-campaign/lastDeployedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A public-facing HTML landing page served by the Cloudflare Worker to recruit participants or present campaign information."))
+
+  (relation :gameplay-recording-campaign/campaignHasParticipant
+    (:from :gameplay-recording-campaign/Campaign)
+    (:to :gameplay-recording-campaign/Participant)
+    (:foreign-key :gameplay-recording-campaign/entityId))
+
+  (relation :gameplay-recording-campaign/participantSubmittedRecording
+    (:from :gameplay-recording-campaign/Participant)
+    (:to :gameplay-recording-campaign/GameplayRecording)
+    (:foreign-key :gameplay-recording-campaign/entityId))
+
+  (relation :gameplay-recording-campaign/recordingCoversGameTitle
+    (:from :gameplay-recording-campaign/GameplayRecording)
+    (:to :gameplay-recording-campaign/GameTitle)
+    (:foreign-key :gameplay-recording-campaign/entityId))
+
+  (relation :gameplay-recording-campaign/participantEarnsRewardEntry
+    (:from :gameplay-recording-campaign/Participant)
+    (:to :gameplay-recording-campaign/RewardLedgerEntry)
+    (:foreign-key :gameplay-recording-campaign/entityId))
+
+  (relation :gameplay-recording-campaign/campaignServesLandingPage
+    (:from :gameplay-recording-campaign/Campaign)
+    (:to :gameplay-recording-campaign/LandingPage)
+    (:foreign-key :gameplay-recording-campaign/entityId))
+
+  (action :gameplay-recording-campaign/enroll-participant
+    (:target :gameplay-recording-campaign/Participant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new individual as a participant in the gameplay recording campaign."))
+
+  (action :gameplay-recording-campaign/submit-gameplay-recording
+    (:target :gameplay-recording-campaign/GameplayRecording)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Uploads a gameplay video recording and associates it with the submitting participant and game title."))
+
+  (action :gameplay-recording-campaign/approve-recording
+    (:target :gameplay-recording-campaign/GameplayRecording)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a submitted gameplay recording as approved after quality review."))
+
+  (action :gameplay-recording-campaign/issue-reward
+    (:target :gameplay-recording-campaign/RewardLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a reward ledger entry for a participant based on approved recording hours."))
+
+  (action :gameplay-recording-campaign/deploy-landing-page
+    (:target :gameplay-recording-campaign/LandingPage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes or updates a landing page variant for the campaign surface."))
+
+)
