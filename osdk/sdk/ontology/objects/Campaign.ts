@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { GameTitle } from './GameTitle.js';
 import type { Participant } from './Participant.js';
 import type { LandingPage } from './LandingPage.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +22,7 @@ import type {
 export namespace Campaign {
   export type PropertyKeys =
     | 'campaignName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,14 +30,18 @@ export namespace Campaign {
     | 'governanceStatus'
     | 'hourlyRateYen'
     | 'isActive'
-    | 'launchedAt'
-    | 'rewardCurrency'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly gameTitles: GameTitle.ObjectSet;
     readonly landingPages: LandingPage.ObjectSet;
-    readonly participantRecords: Participant.ObjectSet;
+    readonly participants: $SingleLinkAccessor<Participant>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -43,6 +51,12 @@ export namespace Campaign {
      *   display name: 'CampaignName'
      */
     readonly campaignName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,7 +92,7 @@ export namespace Campaign {
      *
      *   display name: 'HourlyRateYen'
      */
-    readonly hourlyRateYen: $PropType['integer'] | undefined;
+    readonly hourlyRateYen: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +102,21 @@ export namespace Campaign {
     /**
      *   property status: active
      *
-     *   display name: 'LaunchedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly launchedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RewardCurrency'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rewardCurrency: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +159,7 @@ export interface Campaign extends $ObjectTypeDefinition {
     strictProps: Campaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Campaign';
-    description: 'A recruitment campaign that solicits gameplay recordings from participants in exchange for gift card rewards.';
+    description: 'A recruitment campaign that defines the scope, compensation rate, and target game titles for gameplay recording collection.';
     displayName: 'Campaign';
     icon: {
       type: 'blueprint';
@@ -148,14 +168,17 @@ export interface Campaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      gameTitles: $ObjectMetadata.Link<GameTitle, true>;
       landingPages: $ObjectMetadata.Link<LandingPage, true>;
-      participantRecords: $ObjectMetadata.Link<Participant, true>;
+      participants: $ObjectMetadata.Link<Participant, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +190,12 @@ export interface Campaign extends $ObjectTypeDefinition {
        *   display name: 'CampaignName'
        */
       campaignName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,7 +231,7 @@ export interface Campaign extends $ObjectTypeDefinition {
        *
        *   display name: 'HourlyRateYen'
        */
-      hourlyRateYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      hourlyRateYen: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +241,21 @@ export interface Campaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LaunchedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      launchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RewardCurrency'
+       *   display name: 'RepositoryAnchorId'
        */
-      rewardCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

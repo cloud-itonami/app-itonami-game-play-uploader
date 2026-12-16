@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Campaign } from './Campaign.js';
 import type { GameplayRecording } from './GameplayRecording.js';
-import type { RewardLedgerEntry } from './RewardLedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,22 +19,23 @@ import type {
 export namespace Participant {
   export type PropertyKeys =
     | 'ageCategory'
+    | 'canonicalTargetId'
+    | 'consentGiven'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
-    | 'enrolledAt'
+    | 'enrollmentDate'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'totalHoursRecorded'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaignRecord: $SingleLinkAccessor<Campaign>;
-    readonly rewardEntries: RewardLedgerEntry.ObjectSet;
-    readonly submittedRecordings: GameplayRecording.ObjectSet;
+    readonly campaigns: Campaign.ObjectSet;
+    readonly recordings: GameplayRecording.ObjectSet;
   }
 
   export interface Props {
@@ -45,6 +45,18 @@ export namespace Participant {
      *   display name: 'AgeCategory'
      */
     readonly ageCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentGiven'
+     */
+    readonly consentGiven: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +78,9 @@ export namespace Participant {
     /**
      *   property status: active
      *
-     *   display name: 'EnrolledAt'
+     *   display name: 'EnrollmentDate'
      */
-    readonly enrolledAt: $PropType['timestamp'] | undefined;
+    readonly enrollmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +102,15 @@ export namespace Participant {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalHoursRecorded'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalHoursRecorded: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +153,7 @@ export interface Participant extends $ObjectTypeDefinition {
     strictProps: Participant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Participant';
-    description: 'An individual who has enrolled in the campaign and is authorized to submit gameplay recordings.';
+    description: 'An enrolled individual who has agreed to participate in a gameplay recording campaign.';
     displayName: 'Participant';
     icon: {
       type: 'blueprint';
@@ -150,15 +162,14 @@ export interface Participant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaignRecord: $ObjectMetadata.Link<Campaign, false>;
-      rewardEntries: $ObjectMetadata.Link<RewardLedgerEntry, true>;
-      submittedRecordings: $ObjectMetadata.Link<GameplayRecording, true>;
+      campaigns: $ObjectMetadata.Link<Campaign, true>;
+      recordings: $ObjectMetadata.Link<GameplayRecording, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +181,18 @@ export interface Participant extends $ObjectTypeDefinition {
        *   display name: 'AgeCategory'
        */
       ageCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentGiven'
+       */
+      consentGiven: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +214,9 @@ export interface Participant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrolledAt'
+       *   display name: 'EnrollmentDate'
        */
-      enrolledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      enrollmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +238,15 @@ export interface Participant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalHoursRecorded'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalHoursRecorded: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

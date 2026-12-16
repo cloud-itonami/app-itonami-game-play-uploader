@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployLandingPage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    ageCategory: {
+      displayName: 'AgeCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +53,8 @@ export namespace deployLandingPage {
       nullable: false;
       type: 'string';
     };
-    isPrintable: {
-      displayName: 'IsPrintable';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
@@ -53,16 +65,22 @@ export namespace deployLandingPage {
       nullable: true;
       type: 'timestamp';
     };
-    pageSlug: {
-      displayName: 'PageSlug';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pagePath: {
+      displayName: 'PagePath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetAudience: {
-      displayName: 'TargetAudience';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +98,13 @@ export namespace deployLandingPage {
   };
 
   /**
-   * Publishes or updates a landing page variant for the campaign surface.
+   * Deploy a landing page artifact to the Cloudflare Worker surface, updating deployment metadata.
    */
   export interface Params {
+    readonly ageCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +115,15 @@ export namespace deployLandingPage {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPrintable: ActionParam.PrimitiveType<'boolean'>;
+    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
 
     readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly pageSlug: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetAudience: ActionParam.PrimitiveType<'string'>;
+    readonly pagePath: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deployLandingPage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes or updates a landing page variant for the campaign surface.
+     * Deploy a landing page artifact to the Cloudflare Worker surface, updating deployment metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployLandingPage.Params,
@@ -124,28 +148,31 @@ export namespace deployLandingPage {
 }
 
 /**
- * Publishes or updates a landing page variant for the campaign surface.
+ * Deploy a landing page artifact to the Cloudflare Worker surface, updating deployment metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} ageCategory
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPrintable
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
- * @param {ActionParam.PrimitiveType<"string">} pageSlug
- * @param {ActionParam.PrimitiveType<"string">} targetAudience
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pagePath
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployLandingPage extends ActionDefinition<deployLandingPage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployLandingPage';
-    description: 'Publishes or updates a landing page variant for the campaign surface.';
+    description: 'Deploy a landing page artifact to the Cloudflare Worker surface, updating deployment metadata.';
     displayName: 'Deploy Landing Page';
     modifiedEntities: {
       LandingPage: {

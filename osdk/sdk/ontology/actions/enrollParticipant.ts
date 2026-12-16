@@ -17,6 +17,18 @@ export namespace enrollParticipant {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    consentGiven: {
+      displayName: 'ConsentGiven';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,8 +47,8 @@ export namespace enrollParticipant {
       nullable: false;
       type: 'boolean';
     };
-    enrolledAt: {
-      displayName: 'EnrolledAt';
+    enrollmentDate: {
+      displayName: 'EnrollmentDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,17 +71,17 @@ export namespace enrollParticipant {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    totalHoursRecorded: {
-      displayName: 'TotalHoursRecorded';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,14 @@ export namespace enrollParticipant {
   };
 
   /**
-   * Registers a new individual as a participant in the gameplay recording campaign.
+   * Enroll a new participant into a campaign, recording consent and age category for landing page routing.
    */
   export interface Params {
     readonly ageCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentGiven?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +113,7 @@ export namespace enrollParticipant {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly enrolledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly enrollmentDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +121,9 @@ export namespace enrollParticipant {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalHoursRecorded?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace enrollParticipant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new individual as a participant in the gameplay recording campaign.
+     * Enroll a new participant into a campaign, recording consent and age category for landing page routing.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrollParticipant.Params,
@@ -132,29 +148,31 @@ export namespace enrollParticipant {
 }
 
 /**
- * Registers a new individual as a participant in the gameplay recording campaign.
+ * Enroll a new participant into a campaign, recording consent and age category for landing page routing.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} ageCategory
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [consentGiven]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} enrolledAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} enrollmentDate
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"double">} [totalHoursRecorded]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enrollParticipant extends ActionDefinition<enrollParticipant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrollParticipant';
-    description: 'Registers a new individual as a participant in the gameplay recording campaign.';
+    description: 'Enroll a new participant into a campaign, recording consent and age category for landing page routing.';
     displayName: 'Enroll Participant';
     modifiedEntities: {
       Participant: {

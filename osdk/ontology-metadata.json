@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-recording": {
       "apiName": "approve-recording",
-      "description": "Marks a submitted gameplay recording as approved after quality review.",
+      "description": "Validate and approve a gameplay recording, transitioning it from pending to approved status.",
       "displayName": "Approve Recording",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -74,15 +83,6 @@
             }
           }
         },
-        "fileSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FileSizeBytes",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -127,13 +127,40 @@
           "required": false,
           "typeClasses": []
         },
-        "storageUri": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StorageUri",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "recordingUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordingUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -143,15 +170,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "uploadTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UploadTimestamp",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -169,7 +187,7 @@
     },
     "deploy-landing-page": {
       "apiName": "deploy-landing-page",
-      "description": "Publishes or updates a landing page variant for the campaign surface.",
+      "description": "Deploy a landing page artifact to the Cloudflare Worker surface, updating deployment metadata.",
       "displayName": "Deploy Landing Page",
       "operations": [
         {
@@ -178,6 +196,24 @@
         }
       ],
       "parameters": {
+        "ageCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AgeCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,12 +303,12 @@
             }
           }
         },
-        "isPrintable": {
+        "isDeployed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPrintable",
+          "displayName": "IsDeployed",
           "required": true,
           "typeClasses": []
         },
@@ -285,22 +321,31 @@
           "required": false,
           "typeClasses": []
         },
-        "pageSlug": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PageSlug",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pagePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PagePath",
           "required": true,
           "typeClasses": []
         },
-        "targetAudience": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetAudience",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,7 +372,7 @@
     },
     "enroll-participant": {
       "apiName": "enroll-participant",
-      "description": "Registers a new individual as a participant in the gameplay recording campaign.",
+      "description": "Enroll a new participant into a campaign, recording consent and age category for landing page routing.",
       "displayName": "Enroll Participant",
       "operations": [
         {
@@ -343,6 +388,24 @@
           "description": "",
           "displayName": "AgeCategory",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentGiven": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConsentGiven",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -372,12 +435,12 @@
           "required": true,
           "typeClasses": []
         },
-        "enrolledAt": {
+        "enrollmentDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EnrolledAt",
+          "displayName": "EnrollmentDate",
           "required": true,
           "typeClasses": []
         },
@@ -452,21 +515,21 @@
             }
           }
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalHoursRecorded": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalHoursRecorded",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +557,7 @@
     },
     "issue-reward": {
       "apiName": "issue-reward",
-      "description": "Creates a reward ledger entry for a participant based on approved recording hours.",
+      "description": "Issue a reward ledger entry against an approved recording at the campaign's hourly rate.",
       "displayName": "Issue Reward",
       "operations": [
         {
@@ -505,11 +568,20 @@
       "parameters": {
         "amountYen": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "AmountYen",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -566,15 +638,6 @@
             }
           }
         },
-        "giftCardCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GiftCardCode",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -610,13 +673,13 @@
             }
           }
         },
-        "isPaidOut": {
+        "isSettled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPaidOut",
-          "required": true,
+          "displayName": "IsSettled",
+          "required": false,
           "typeClasses": []
         },
         "issuedAt": {
@@ -626,6 +689,33 @@
           "description": "",
           "displayName": "IssuedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "paymentMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PaymentMethod",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +742,7 @@
     },
     "submit-gameplay-recording": {
       "apiName": "submit-gameplay-recording",
-      "description": "Uploads a gameplay video recording and associates it with the submitting participant and game title.",
+      "description": "Record a gameplay recording submission, computing the validation digest and linking to the participant.",
       "displayName": "Submit Gameplay Recording",
       "operations": [
         {
@@ -661,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -724,15 +823,6 @@
             }
           }
         },
-        "fileSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FileSizeBytes",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -777,13 +867,40 @@
           "required": false,
           "typeClasses": []
         },
-        "storageUri": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StorageUri",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "recordingUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordingUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,15 +910,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "uploadTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UploadTimestamp",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -820,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-game-play-uploader under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Campaign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,10 +1039,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "participantRecords",
+          "apiName": "gameTitles",
           "cardinality": "MANY",
-          "displayName": "participantRecords",
-          "linkTypeRid": "ri.Campaign.campaign-has-participant.Participant",
+          "displayName": "gameTitles",
+          "linkTypeRid": "ri.Campaign.campaign-has-game-title.GameTitle",
+          "objectTypeApiName": "GameTitle",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "participants",
+          "cardinality": "ONE",
+          "displayName": "participants",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Participant.participant-enrolled-in-campaign.Campaign",
           "objectTypeApiName": "Participant",
           "status": "ACTIVE"
         },
@@ -950,8 +1059,26 @@
           "apiName": "landingPages",
           "cardinality": "MANY",
           "displayName": "landingPages",
-          "linkTypeRid": "ri.Campaign.campaign-serves-landing-page.LandingPage",
+          "linkTypeRid": "ri.Campaign.campaign-deploys-landing-page.LandingPage",
           "objectTypeApiName": "LandingPage",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gameplay-recording-campaign-to-repository-anchor.Campaign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gameplay-recording-campaign-to-canonical-parent.Campaign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -959,7 +1086,7 @@
         "aliases": [],
         "apiName": "Campaign",
         "datasources": [],
-        "description": "A recruitment campaign that solicits gameplay recordings from participants in exchange for gift card rewards.",
+        "description": "A recruitment campaign that defines the scope, compensation rate, and target game titles for gameplay recording collection.",
         "displayName": "Campaign",
         "icon": {
           "color": "#2D72D2",
@@ -975,6 +1102,18 @@
             },
             "displayName": "CampaignName",
             "rid": "ri.Campaign.campaignName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Campaign.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1043,7 +1182,7 @@
           },
           "hourlyRateYen": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "HourlyRateYen",
             "rid": "ri.Campaign.hourlyRateYen",
@@ -1065,24 +1204,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "launchedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LaunchedAt",
-            "rid": "ri.Campaign.launchedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Campaign.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rewardCurrency": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RewardCurrency",
-            "rid": "ri.Campaign.rewardCurrency",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Campaign.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.Campaign.status",
             "status": {
               "type": "active"
             },
@@ -1123,7 +1274,7 @@
     "GameTitle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1132,12 +1283,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveringRecording",
+          "apiName": "campaign",
           "cardinality": "ONE",
-          "displayName": "coveringRecording",
+          "displayName": "campaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GameplayRecording.recording-covers-game-title.GameTitle",
-          "objectTypeApiName": "GameplayRecording",
+          "linkTypeRid": "ri.Campaign.campaign-has-game-title.GameTitle",
+          "objectTypeApiName": "Campaign",
           "status": "ACTIVE"
         }
       ],
@@ -1145,7 +1296,7 @@
         "aliases": [],
         "apiName": "GameTitle",
         "datasources": [],
-        "description": "A specific video game title that participants are asked to play and record for the campaign dataset.",
+        "description": "A video game title eligible for gameplay recording under a campaign.",
         "displayName": "Game Title",
         "icon": {
           "color": "#2D72D2",
@@ -1155,6 +1306,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GameTitle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1203,18 +1366,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gameName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GameName",
-            "rid": "ri.GameTitle.gameName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "genre": {
             "dataType": {
               "type": "string"
@@ -1239,12 +1390,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOwnedByParticipant": {
+          "minRecordingMinutes": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsOwnedByParticipant",
-            "rid": "ri.GameTitle.isOwnedByParticipant",
+            "displayName": "MinRecordingMinutes",
+            "rid": "ri.GameTitle.minRecordingMinutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GameTitle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1257,6 +1420,30 @@
             },
             "displayName": "Platform",
             "rid": "ri.GameTitle.platform",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GameTitle.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titleName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TitleName",
+            "rid": "ri.GameTitle.titleName",
             "status": {
               "type": "active"
             },
@@ -1297,7 +1484,7 @@
     "GameplayRecording": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1306,20 +1493,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "submittingParticipant",
+          "apiName": "participant",
           "cardinality": "ONE",
-          "displayName": "submittingParticipant",
+          "displayName": "participant",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Participant.participant-submitted-recording.GameplayRecording",
           "objectTypeApiName": "Participant",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveredGameTitles",
+          "apiName": "rewardEntries",
           "cardinality": "MANY",
-          "displayName": "coveredGameTitles",
-          "linkTypeRid": "ri.GameplayRecording.recording-covers-game-title.GameTitle",
-          "objectTypeApiName": "GameTitle",
+          "displayName": "rewardEntries",
+          "linkTypeRid": "ri.GameplayRecording.recording-linked-to-reward.RewardLedgerEntry",
+          "objectTypeApiName": "RewardLedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1327,7 +1514,7 @@
         "aliases": [],
         "apiName": "GameplayRecording",
         "datasources": [],
-        "description": "A video recording of gameplay submitted by a participant as raw material for the domain-coverage dataset.",
+        "description": "An uploaded video recording of gameplay submitted by a participant for domain-coverage dataset collection.",
         "displayName": "Gameplay Recording",
         "icon": {
           "color": "#2D72D2",
@@ -1337,6 +1524,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GameplayRecording.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1397,18 +1596,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FileSizeBytes",
-            "rid": "ri.GameplayRecording.fileSizeBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1433,12 +1620,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storageUri": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StorageUri",
-            "rid": "ri.GameplayRecording.storageUri",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GameplayRecording.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordingUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecordingUrl",
+            "rid": "ri.GameplayRecording.recordingUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GameplayRecording.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.GameplayRecording.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1451,18 +1674,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.GameplayRecording.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "uploadTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UploadTimestamp",
-            "rid": "ri.GameplayRecording.uploadTimestamp",
             "status": {
               "type": "active"
             },
@@ -1491,7 +1702,7 @@
     "LandingPage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1500,11 +1711,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "servingCampaign",
+          "apiName": "campaign",
           "cardinality": "ONE",
-          "displayName": "servingCampaign",
+          "displayName": "campaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Campaign.campaign-serves-landing-page.LandingPage",
+          "linkTypeRid": "ri.Campaign.campaign-deploys-landing-page.LandingPage",
           "objectTypeApiName": "Campaign",
           "status": "ACTIVE"
         }
@@ -1513,7 +1724,7 @@
         "aliases": [],
         "apiName": "LandingPage",
         "datasources": [],
-        "description": "A public-facing HTML landing page served by the Cloudflare Worker to recruit participants or present campaign information.",
+        "description": "A recruitment landing page artifact served via Cloudflare Worker, routed by age category.",
         "displayName": "Landing Page",
         "icon": {
           "color": "#2D72D2",
@@ -1523,6 +1734,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "ageCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AgeCategory",
+            "rid": "ri.LandingPage.ageCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LandingPage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1583,12 +1818,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPrintable": {
+          "isDeployed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPrintable",
-            "rid": "ri.LandingPage.isPrintable",
+            "displayName": "IsDeployed",
+            "rid": "ri.LandingPage.isDeployed",
             "status": {
               "type": "active"
             },
@@ -1607,24 +1842,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageSlug": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PageSlug",
-            "rid": "ri.LandingPage.pageSlug",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LandingPage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetAudience": {
+          "pagePath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetAudience",
-            "rid": "ri.LandingPage.targetAudience",
+            "displayName": "PagePath",
+            "rid": "ri.LandingPage.pagePath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LandingPage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1665,7 +1912,7 @@
     "Participant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1674,28 +1921,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "campaignRecord",
-          "cardinality": "ONE",
-          "displayName": "campaignRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Campaign.campaign-has-participant.Participant",
+          "apiName": "campaigns",
+          "cardinality": "MANY",
+          "displayName": "campaigns",
+          "linkTypeRid": "ri.Participant.participant-enrolled-in-campaign.Campaign",
           "objectTypeApiName": "Campaign",
           "status": "ACTIVE"
         },
         {
-          "apiName": "submittedRecordings",
+          "apiName": "recordings",
           "cardinality": "MANY",
-          "displayName": "submittedRecordings",
+          "displayName": "recordings",
           "linkTypeRid": "ri.Participant.participant-submitted-recording.GameplayRecording",
           "objectTypeApiName": "GameplayRecording",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "rewardEntries",
-          "cardinality": "MANY",
-          "displayName": "rewardEntries",
-          "linkTypeRid": "ri.Participant.participant-earns-reward-entry.RewardLedgerEntry",
-          "objectTypeApiName": "RewardLedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1703,7 +1941,7 @@
         "aliases": [],
         "apiName": "Participant",
         "datasources": [],
-        "description": "An individual who has enrolled in the campaign and is authorized to submit gameplay recordings.",
+        "description": "An enrolled individual who has agreed to participate in a gameplay recording campaign.",
         "displayName": "Participant",
         "icon": {
           "color": "#2D72D2",
@@ -1719,6 +1957,30 @@
             },
             "displayName": "AgeCategory",
             "rid": "ri.Participant.ageCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Participant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentGiven": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConsentGiven",
+            "rid": "ri.Participant.consentGiven",
             "status": {
               "type": "active"
             },
@@ -1761,12 +2023,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enrolledAt": {
+          "enrollmentDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EnrolledAt",
-            "rid": "ri.Participant.enrolledAt",
+            "displayName": "EnrollmentDate",
+            "rid": "ri.Participant.enrollmentDate",
             "status": {
               "type": "active"
             },
@@ -1809,24 +2071,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.Participant.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Participant.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalHoursRecorded": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalHoursRecorded",
-            "rid": "ri.Participant.totalHoursRecorded",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Participant.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1867,7 +2129,7 @@
     "RewardLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1876,12 +2138,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "earningParticipant",
+          "apiName": "recording",
           "cardinality": "ONE",
-          "displayName": "earningParticipant",
+          "displayName": "recording",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Participant.participant-earns-reward-entry.RewardLedgerEntry",
-          "objectTypeApiName": "Participant",
+          "linkTypeRid": "ri.GameplayRecording.recording-linked-to-reward.RewardLedgerEntry",
+          "objectTypeApiName": "GameplayRecording",
           "status": "ACTIVE"
         }
       ],
@@ -1889,7 +2151,7 @@
         "aliases": [],
         "apiName": "RewardLedgerEntry",
         "datasources": [],
-        "description": "A single entry in the reward ledger tracking compensation owed to a participant for approved gameplay recordings.",
+        "description": "A single reward disbursement entry in the campaign reward ledger, tied to approved recordings.",
         "displayName": "Reward Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1901,10 +2163,22 @@
         "properties": {
           "amountYen": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "AmountYen",
             "rid": "ri.RewardLedgerEntry.amountYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RewardLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1959,18 +2233,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "giftCardCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GiftCardCode",
-            "rid": "ri.RewardLedgerEntry.giftCardCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1983,12 +2245,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPaidOut": {
+          "isSettled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPaidOut",
-            "rid": "ri.RewardLedgerEntry.isPaidOut",
+            "displayName": "IsSettled",
+            "rid": "ri.RewardLedgerEntry.isSettled",
             "status": {
               "type": "active"
             },
@@ -2001,6 +2263,42 @@
             },
             "displayName": "IssuedAt",
             "rid": "ri.RewardLedgerEntry.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RewardLedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "paymentMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PaymentMethod",
+            "rid": "ri.RewardLedgerEntry.paymentMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RewardLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2335,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "gameplayRecordingCampaignGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "gameplayRecordingCampaignGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gameplay-recording-campaign-to-repository-anchor.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "gameplayRecordingCampaignDomainItems",
+          "cardinality": "MANY",
+          "displayName": "gameplayRecordingCampaignDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gameplay-recording-campaign-to-canonical-parent.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGamePlayUploader",
-    "description": "Ontology for a recruitment surface where participants play games they own, upload gameplay recordings, and receive Amazon gift card rewards at ¥100/hour.",
+    "description": "Ontology for a recruitment surface where participants play games, upload recordings, and earn rewards in a governed campaign pipeline.",
     "displayName": "Gameplay Recording Campaign Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-game-play-uploader-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
