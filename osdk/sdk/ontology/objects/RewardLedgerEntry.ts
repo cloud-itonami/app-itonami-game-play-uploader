@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Participant } from './Participant.js';
+import type { GameplayRecording } from './GameplayRecording.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +18,22 @@ import type {
 export namespace RewardLedgerEntry {
   export type PropertyKeys =
     | 'amountYen'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'giftCardCode'
     | 'governanceStatus'
-    | 'isPaidOut'
+    | 'isSettled'
     | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'paymentMethod'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly earningParticipant: $SingleLinkAccessor<Participant>;
+    readonly recording: $SingleLinkAccessor<GameplayRecording>;
   }
 
   export interface Props {
@@ -39,7 +42,13 @@ export namespace RewardLedgerEntry {
      *
      *   display name: 'AmountYen'
      */
-    readonly amountYen: $PropType['integer'] | undefined;
+    readonly amountYen: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +76,39 @@ export namespace RewardLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GiftCardCode'
-     */
-    readonly giftCardCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPaidOut'
+     *   display name: 'IsSettled'
      */
-    readonly isPaidOut: $PropType['boolean'] | undefined;
+    readonly isSettled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PaymentMethod'
+     */
+    readonly paymentMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
     strictProps: RewardLedgerEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RewardLedgerEntry';
-    description: 'A single entry in the reward ledger tracking compensation owed to a participant for approved gameplay recordings.';
+    description: 'A single reward disbursement entry in the campaign reward ledger, tied to approved recordings.';
     displayName: 'Reward Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      earningParticipant: $ObjectMetadata.Link<Participant, false>;
+      recording: $ObjectMetadata.Link<GameplayRecording, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -156,7 +177,13 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
        *
        *   display name: 'AmountYen'
        */
-      amountYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      amountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +211,39 @@ export interface RewardLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GiftCardCode'
-       */
-      giftCardCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPaidOut'
+       *   display name: 'IsSettled'
        */
-      isPaidOut: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PaymentMethod'
+       */
+      paymentMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

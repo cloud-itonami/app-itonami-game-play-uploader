@@ -14,7 +14,9 @@ export {
   Campaign,
   GameplayRecording,
   GameTitle,
+  RepositoryAnchor,
   LandingPage,
+  SekaiShushuDomain,
   Participant,
   RewardLedgerEntry,
 } from './ontology/objects.js';

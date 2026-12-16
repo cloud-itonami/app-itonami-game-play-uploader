@@ -17,23 +17,38 @@ import type {
 
 export namespace LandingPage {
   export type PropertyKeys =
+    | 'ageCategory'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPrintable'
+    | 'isDeployed'
     | 'lastDeployedAt'
-    | 'pageSlug'
-    | 'targetAudience'
+    | 'ontologyVerificationState'
+    | 'pagePath'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servingCampaign: $SingleLinkAccessor<Campaign>;
+    readonly campaign: $SingleLinkAccessor<Campaign>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgeCategory'
+     */
+    readonly ageCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +82,9 @@ export namespace LandingPage {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrintable'
+     *   display name: 'IsDeployed'
      */
-    readonly isPrintable: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace LandingPage {
     /**
      *   property status: active
      *
-     *   display name: 'PageSlug'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pageSlug: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetAudience'
+     *   display name: 'PagePath'
      */
-    readonly targetAudience: $PropType['string'] | undefined;
+    readonly pagePath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface LandingPage extends $ObjectTypeDefinition {
     strictProps: LandingPage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LandingPage';
-    description: 'A public-facing HTML landing page served by the Cloudflare Worker to recruit participants or present campaign information.';
+    description: 'A recruitment landing page artifact served via Cloudflare Worker, routed by age category.';
     displayName: 'Landing Page';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,30 @@ export interface LandingPage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servingCampaign: $ObjectMetadata.Link<Campaign, false>;
+      campaign: $ObjectMetadata.Link<Campaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgeCategory'
+       */
+      ageCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +217,9 @@ export interface LandingPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrintable'
+       *   display name: 'IsDeployed'
        */
-      isPrintable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface LandingPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PageSlug'
+       *   display name: 'OntologyVerificationState'
        */
-      pageSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetAudience'
+       *   display name: 'PagePath'
        */
-      targetAudience: $PropertyDef<'string', 'nullable', 'single'>;
+      pagePath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

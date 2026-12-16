@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GameplayRecording } from './GameplayRecording.js';
+import type { Campaign } from './Campaign.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace GameTitle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gameName'
     | 'genre'
     | 'governanceStatus'
-    | 'isOwnedByParticipant'
+    | 'minRecordingMinutes'
+    | 'ontologyVerificationState'
     | 'platform'
+    | 'repositoryAnchorId'
+    | 'titleName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringRecording: $SingleLinkAccessor<GameplayRecording>;
+    readonly campaign: $SingleLinkAccessor<Campaign>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +70,6 @@ export namespace GameTitle {
     /**
      *   property status: active
      *
-     *   display name: 'GameName'
-     */
-    readonly gameName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Genre'
      */
     readonly genre: $PropType['string'] | undefined;
@@ -79,15 +82,33 @@ export namespace GameTitle {
     /**
      *   property status: active
      *
-     *   display name: 'IsOwnedByParticipant'
+     *   display name: 'MinRecordingMinutes'
      */
-    readonly isOwnedByParticipant: $PropType['boolean'] | undefined;
+    readonly minRecordingMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Platform'
      */
     readonly platform: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TitleName'
+     */
+    readonly titleName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface GameTitle extends $ObjectTypeDefinition {
     strictProps: GameTitle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GameTitle';
-    description: 'A specific video game title that participants are asked to play and record for the campaign dataset.';
+    description: 'A video game title eligible for gameplay recording under a campaign.';
     displayName: 'Game Title';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface GameTitle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringRecording: $ObjectMetadata.Link<GameplayRecording, false>;
+      campaign: $ObjectMetadata.Link<Campaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +205,6 @@ export interface GameTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GameName'
-       */
-      gameName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Genre'
        */
       genre: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +217,33 @@ export interface GameTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOwnedByParticipant'
+       *   display name: 'MinRecordingMinutes'
        */
-      isOwnedByParticipant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      minRecordingMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Platform'
        */
       platform: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TitleName'
+       */
+      titleName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

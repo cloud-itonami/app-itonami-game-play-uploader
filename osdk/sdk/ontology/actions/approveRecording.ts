@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveRecording {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,12 +47,6 @@ export namespace approveRecording {
       nullable: false;
       type: 'string';
     };
-    fileSizeBytes: {
-      displayName: 'FileSizeBytes';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,22 +59,34 @@ export namespace approveRecording {
       nullable: true;
       type: 'boolean';
     };
-    storageUri: {
-      displayName: 'StorageUri';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    recordingUrl: {
+      displayName: 'RecordingUrl';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    uploadTimestamp: {
-      displayName: 'UploadTimestamp';
-      multiplicity: false;
-      nullable: false;
       type: 'timestamp';
     };
     validationDigest: {
@@ -86,9 +98,11 @@ export namespace approveRecording {
   };
 
   /**
-   * Marks a submitted gameplay recording as approved after quality review.
+   * Validate and approve a gameplay recording, transitioning it from pending to approved status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationMinutes: ActionParam.PrimitiveType<'integer'>;
@@ -99,17 +113,19 @@ export namespace approveRecording {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fileSizeBytes: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly storageUri?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordingUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly uploadTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +133,7 @@ export namespace approveRecording {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a submitted gameplay recording as approved after quality review.
+     * Validate and approve a gameplay recording, transitioning it from pending to approved status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveRecording.Params,
@@ -132,29 +148,31 @@ export namespace approveRecording {
 }
 
 /**
- * Marks a submitted gameplay recording as approved after quality review.
+ * Validate and approve a gameplay recording, transitioning it from pending to approved status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} durationMinutes
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} fileSizeBytes
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} [storageUri]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} recordingUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} uploadTimestamp
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveRecording extends ActionDefinition<approveRecording.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveRecording';
-    description: 'Marks a submitted gameplay recording as approved after quality review.';
+    description: 'Validate and approve a gameplay recording, transitioning it from pending to approved status.';
     displayName: 'Approve Recording';
     modifiedEntities: {
       GameplayRecording: {
